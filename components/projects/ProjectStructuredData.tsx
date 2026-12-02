@@ -1,4 +1,5 @@
 import type { Project } from "@/data/projects";
+import { siteConfig } from "@/lib/site";
 
 interface ProjectStructuredDataProps {
   project: Project;
@@ -11,14 +12,19 @@ export function ProjectStructuredData({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
+    "@id": `${siteConfig.url}/projects/${project.slug}#project`,
+    mainEntityOfPage: `${siteConfig.url}/projects/${project.slug}`,
+    ...(project.image ? { image: `${siteConfig.url}${project.image}` } : {}),
     description: project.longDescription ?? project.description,
     creator: {
       "@type": "Person",
-      name: "Brian Kuria",
+      name: siteConfig.name,
+      "@id": `${siteConfig.url}/#person`,
     },
     author: {
       "@type": "Person",
-      name: "Brian Kuria",
+      name: siteConfig.name,
+      "@id": `${siteConfig.url}/#person`,
     },
     inLanguage: "en",
     genre: project.category,
@@ -52,7 +58,7 @@ export function ProjectStructuredData({
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData),
+        __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
       }}
     />
   );
