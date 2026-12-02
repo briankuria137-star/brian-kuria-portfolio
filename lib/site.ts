@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Brian Kuria",
   shortName: "Brian",
-  title: "IT & Tech | Digital Solutions",
+  title: "Brian Kuria | IT Professional & Web Developer in Kenya",
   description:
-    "Brian Kuria is an IT and technology professional building practical digital products, websites, and technology solutions.",
+    "Brian Kuria is a Kenya-based IT professional and web developer building practical websites, digital products and technology solutions.",
   location: "Kenya",
   url: "https://brian-kuria-portfolio.vercel.app",
 
