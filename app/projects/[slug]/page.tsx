@@ -14,6 +14,10 @@ interface ProjectPageProps {
 }
 
 
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
@@ -25,8 +29,9 @@ export async function generateMetadata({
   }
 
   const title = `${project.title} — ${project.category}`;
-  const description = project.longDescription ?? project.description;
+  const description = project.description;
   const url = `${siteConfig.url}/projects/${project.slug}`;
+  const image = project.image ?? "/images/branding/og-image.png";
 
   return {
     title,
@@ -40,11 +45,13 @@ export async function generateMetadata({
       title,
       description,
       siteName: siteConfig.name,
+      images: [{ url: image, alt: `${project.title} project by ${siteConfig.name}` }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [image],
     },
   };
 }
