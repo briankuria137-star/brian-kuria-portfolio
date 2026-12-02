@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     "Brian Kuria",
     "IT professional",
     "web developer",
+    "web developer Kenya",
+    "IT professional Kenya",
     "BKM DIGITAL",
     "Next.js developer",
     "digital solutions",
@@ -54,23 +56,21 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     title: siteConfig.title,
-    description:
-      "IT professional and technology builder. Practical digital products, websites, and technology solutions — including the BKM DIGITAL ecosystem.",
+    description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
       {
         url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — ${siteConfig.title}`,
+        width: 1424,
+        height: 752,
+        alt: "Brian Kuria IT and web development portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
-    description:
-      "IT professional and technology builder. Practical digital products, websites, and technology solutions.",
+    description: siteConfig.description,
     images: ["/images/branding/og-image.png"],
   },
   icons: {
