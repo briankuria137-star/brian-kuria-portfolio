@@ -11,12 +11,13 @@ export function WebsiteStructuredData() {
       "@id": personId,
       name: siteConfig.name,
       url: siteConfig.url,
+      image: `${siteConfig.url}/images/profile/brian-kuria.jpg`,
       jobTitle: siteConfig.professional.headline,
       description: siteConfig.description,
       email: `mailto:${siteConfig.social.email}`,
       address: {
-        "@type": "Country",
-        name: siteConfig.location,
+        "@type": "PostalAddress",
+        addressCountry: siteConfig.location,
       },
       sameAs: [
         siteConfig.social.linkedin,
@@ -43,7 +44,7 @@ export function WebsiteStructuredData() {
           key={index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(data),
+            __html: JSON.stringify(data).replace(/</g, "\\u003c"),
           }}
         />
       ))}
